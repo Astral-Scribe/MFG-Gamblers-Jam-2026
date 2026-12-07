@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://c4njorssvx003"]
+
+[ext_resource type="Script" uid="uid://bay3vew0gg0ft" path="res://pong/ball/ball.gd" id="1_mrv0l"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_m5x6i"]
+radius = 32.0
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_m5x6i"]
+
+[node name="ball" type="CharacterBody2D" unique_id=1743685121]
+script = ExtResource("1_mrv0l")
+ball_speed = 1.0
+
+[node name="Polygon2D" type="Polygon2D" parent="." unique_id=647782406]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1859664434]
+shape = SubResource("CircleShape2D_m5x6i")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=336514105]
+scale = Vector2(48, 42)
+texture = SubResource("PlaceholderTexture2D_m5x6i")
