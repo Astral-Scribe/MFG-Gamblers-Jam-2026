@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dcqol1kwtt5r6"]
 
-[ext_resource type="Script" uid="uid://ddcex7rvvus7r" path="res://pong/player_paddle/player_paddle.gd" id="1_5qd2f"]
+[ext_resource type="Script" uid="uid://ddcex7rvvus7r" path="res://pong/paddles/player_paddle.gd" id="1_5qd2f"]
 [ext_resource type="Texture2D" uid="uid://dvkx1jth0cvrx" path="res://icon.svg" id="1_tm208"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wfsmp"]

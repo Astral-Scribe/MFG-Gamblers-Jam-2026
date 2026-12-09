@@ -9,7 +9,6 @@ radius = 32.0
 
 [node name="ball" type="CharacterBody2D" unique_id=1743685121]
 script = ExtResource("1_mrv0l")
-ball_speed = 1.0
 
 [node name="Polygon2D" type="Polygon2D" parent="." unique_id=647782406]
 
