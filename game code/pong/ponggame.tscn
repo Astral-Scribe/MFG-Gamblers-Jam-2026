@@ -2,8 +2,10 @@
 
 [ext_resource type="PackedScene" uid="uid://dcqol1kwtt5r6" path="res://pong/paddles/player_paddle.tscn" id="1_28856"]
 [ext_resource type="Script" uid="uid://c18m5a5mvllhp" path="res://pong/ponggame.gd" id="1_hxk8a"]
+[ext_resource type="Texture2D" uid="uid://4j8n1vlqsd8x" path="res://sprites/pong/centerline.png" id="2_8gj4w"]
 [ext_resource type="PackedScene" uid="uid://c4njorssvx003" path="res://pong/ball/ball.tscn" id="2_kfj1x"]
-[ext_resource type="Script" uid="uid://c7rmpu3jjao84" path="res://pong/paddles/ai_paddle.gd" id="3_th3yr"]
+[ext_resource type="Script" uid="uid://cu5ibjg87pw7" path="res://pong/centerline.gd" id="3_wgev2"]
+[ext_resource type="PackedScene" uid="uid://fx06y0qqasxl" path="res://pong/paddles/enemy_paddle.tscn" id="5_h1fp7"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_th3yr"]
 size = Vector2(2, 646)
@@ -14,19 +16,20 @@ size = Vector2(1154, 2)
 [node name="ponggame" type="Node2D" unique_id=1612419386]
 script = ExtResource("1_hxk8a")
 
+[node name="Centerline" type="Sprite2D" parent="." unique_id=922188386]
+modulate = Color(0.70980394, 0.5568628, 1, 1)
+position = Vector2(576, 324)
+scale = Vector2(2.235, 2.235)
+texture = ExtResource("2_8gj4w")
+script = ExtResource("3_wgev2")
+
 [node name="player_paddle" parent="." unique_id=946343639 groups=["paddle"] instance=ExtResource("1_28856")]
 position = Vector2(55, 324)
 
-[node name="ai_paddle" parent="." unique_id=742289868 node_paths=PackedStringArray("ball") groups=["paddle"] instance=ExtResource("1_28856")]
-position = Vector2(1097, 324)
-script = ExtResource("3_th3yr")
-difficulty = 5.0
+[node name="ai_paddle" parent="." unique_id=1105712916 node_paths=PackedStringArray("ball") instance=ExtResource("5_h1fp7")]
+position = Vector2(1097, 325)
+difficulty = 1.0
 ball = NodePath("../ball")
-min_speed = 150.0
-max_speed = 600.0
-max_aim_error = 80.0
-slowest_reaction = 0.4
-extra_hard_speed_mult = 1.6
 
 [node name="ball" parent="." unique_id=1743685121 instance=ExtResource("2_kfj1x")]
 position = Vector2(576, 324)

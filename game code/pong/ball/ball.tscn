@@ -1,11 +1,10 @@
 [gd_scene format=3 uid="uid://c4njorssvx003"]
 
 [ext_resource type="Script" uid="uid://bay3vew0gg0ft" path="res://pong/ball/ball.gd" id="1_mrv0l"]
+[ext_resource type="Texture2D" uid="uid://df8rbeiw6kyl3" path="res://sprites/pong/ball.png" id="2_wfdxg"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_m5x6i"]
 radius = 32.0
-
-[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_m5x6i"]
 
 [node name="ball" type="CharacterBody2D" unique_id=1743685121]
 script = ExtResource("1_mrv0l")
@@ -16,5 +15,5 @@ script = ExtResource("1_mrv0l")
 shape = SubResource("CircleShape2D_m5x6i")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=336514105]
-scale = Vector2(48, 42)
-texture = SubResource("PlaceholderTexture2D_m5x6i")
+scale = Vector2(0.37, 0.37)
+texture = ExtResource("2_wfdxg")
