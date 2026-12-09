@@ -1,10 +1,13 @@
 extends CharacterBody2D
 
-@export_range(1.0, 11.0, 0.1) var difficulty: float = 5.0
+var difficulty: float = 5.0
 @export var ball: CharacterBody2D
 
 @export var min_speed: float = 150.0
 @export var max_speed: float = 600.0
+@export var min_accel: float = 3500.0
+@export var max_accel: float = 7000.0
+@export var follow_stiffness: float = 12.0
 @export var max_aim_error: float = 80.0
 @export var slowest_reaction: float = 0.4
 @export var extra_hard_speed_mult: float = 1.6
@@ -31,9 +34,12 @@ func _process(delta: float) -> void:
 		aim_error = randf_range(-1.0, 1.0) * max_aim_error * (1.0-t)
 	
 	var speed := lerpf(min_speed, max_speed, t)
+	var accel := lerpf(min_accel, max_accel, t)
 	if extra_hard:
 		speed *= extra_hard_speed_mult
+		accel *= extra_hard_speed_mult
 	
 	var distance := (target_y + aim_error) - global_position.y
-	velocity.y = clampf(distance / delta, -speed, speed)
+	var desired_speed := clampf(distance * follow_stiffness, -speed, speed)
+	velocity.y = move_toward(velocity.y, desired_speed, accel * delta)
 	move_and_slide()

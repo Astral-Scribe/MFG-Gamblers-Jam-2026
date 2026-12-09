@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://cx2plyjrprff2"]
+
+[ext_resource type="PackedScene" uid="uid://dcqol1kwtt5r6" path="res://pong/paddles/player_paddle.tscn" id="1_28856"]
+[ext_resource type="Script" uid="uid://c18m5a5mvllhp" path="res://pong/ponggame.gd" id="1_hxk8a"]
+[ext_resource type="PackedScene" uid="uid://c4njorssvx003" path="res://pong/ball/ball.tscn" id="2_kfj1x"]
+[ext_resource type="Script" uid="uid://c7rmpu3jjao84" path="res://pong/paddles/ai_paddle.gd" id="3_th3yr"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_th3yr"]
+size = Vector2(2, 646)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kfj1x"]
+size = Vector2(1154, 2)
+
+[node name="ponggame" type="Node2D" unique_id=1612419386]
+script = ExtResource("1_hxk8a")
+
+[node name="player_paddle" parent="." unique_id=946343639 groups=["paddle"] instance=ExtResource("1_28856")]
+position = Vector2(55, 324)
+
+[node name="ai_paddle" parent="." unique_id=742289868 node_paths=PackedStringArray("ball") groups=["paddle"] instance=ExtResource("1_28856")]
+position = Vector2(1097, 324)
+script = ExtResource("3_th3yr")
+difficulty = null
+ball = NodePath("../ball")
+min_speed = null
+max_speed = null
+min_accel = null
+max_accel = null
+follow_stiffness = null
+max_aim_error = null
+slowest_reaction = null
+extra_hard_speed_mult = null
+
+[node name="ball" parent="." unique_id=1743685121 instance=ExtResource("2_kfj1x")]
+position = Vector2(576, 324)
+
+[node name="game_boundaries" type="StaticBody2D" parent="." unique_id=1562767649]
+
+[node name="player_score_zone" type="Area2D" parent="game_boundaries" unique_id=1186609086]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="game_boundaries/player_score_zone" unique_id=1396163939]
+position = Vector2(1152, 324)
+shape = SubResource("RectangleShape2D_th3yr")
+
+[node name="ai_score_zone" type="Area2D" parent="game_boundaries" unique_id=698076416]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="game_boundaries/ai_score_zone" unique_id=642872793]
+position = Vector2(0, 324)
+shape = SubResource("RectangleShape2D_th3yr")
+
+[node name="ceiling" type="CollisionShape2D" parent="game_boundaries" unique_id=5853603]
+position = Vector2(576, 0)
+shape = SubResource("RectangleShape2D_kfj1x")
+
+[node name="floor" type="CollisionShape2D" parent="game_boundaries" unique_id=1685211955]
+position = Vector2(576, 648)
+shape = SubResource("RectangleShape2D_kfj1x")
+
+[node name="scores" type="HSplitContainer" parent="." unique_id=83949694]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="player_score_label" type="Label" parent="scores" unique_id=786422293]
+layout_mode = 2
+
+[node name="ai_score_label" type="Label" parent="scores" unique_id=1687385095]
+layout_mode = 2
