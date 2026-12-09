@@ -26,19 +26,6 @@ script = ExtResource("3_wgev2")
 [node name="player_paddle" parent="." unique_id=946343639 groups=["paddle"] instance=ExtResource("1_28856")]
 position = Vector2(55, 324)
 
-[node name="ai_paddle" parent="." unique_id=742289868 node_paths=PackedStringArray("ball") groups=["paddle"] instance=ExtResource("1_28856")]
-position = Vector2(1097, 324)
-script = ExtResource("3_th3yr")
-ball = NodePath("../ball")
-min_speed = 150.0
-max_speed = 600.0
-min_accel = 3500.0
-max_accel = 7000.0
-follow_stiffness = 12.0
-max_aim_error = 80.0
-slowest_reaction = 0.4
-extra_hard_speed_mult = 1.6
-
 [node name="ball" parent="." unique_id=1743685121 instance=ExtResource("2_kfj1x")]
 position = Vector2(576, 324)
 
@@ -82,3 +69,7 @@ layout_mode = 2
 
 [node name="ai_score_label" type="Label" parent="scores" unique_id=1687385095]
 layout_mode = 2
+
+[node name="ai_paddle" parent="." unique_id=202252786 node_paths=PackedStringArray("ball") instance=ExtResource("5_h1fp7")]
+position = Vector2(1095, 325)
+ball = NodePath("../ball")
