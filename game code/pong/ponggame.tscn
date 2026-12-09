@@ -4,27 +4,31 @@
 [ext_resource type="Script" uid="uid://c18m5a5mvllhp" path="res://pong/ponggame.gd" id="1_hxk8a"]
 [ext_resource type="Texture2D" uid="uid://4j8n1vlqsd8x" path="res://sprites/pong/centerline.png" id="2_8gj4w"]
 [ext_resource type="PackedScene" uid="uid://c4njorssvx003" path="res://pong/ball/ball.tscn" id="2_kfj1x"]
-[ext_resource type="Script" uid="uid://cu5ibjg87pw7" path="res://pong/centerline.gd" id="3_wgev2"]
 [ext_resource type="PackedScene" uid="uid://fx06y0qqasxl" path="res://pong/paddles/enemy_paddle.tscn" id="5_h1fp7"]
+[ext_resource type="Theme" uid="uid://bcjjqs4t77yku" path="res://global_assets/themes/theme.tres" id="6_8gj4w"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_th3yr"]
-size = Vector2(40, 646)
+size = Vector2(28.846191, 1224)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kfj1x"]
 size = Vector2(1154, 2)
 
 [node name="ponggame" type="Node2D" unique_id=1612419386]
 script = ExtResource("1_hxk8a")
+difficulty = 11.0
 
 [node name="Centerline" type="Sprite2D" parent="." unique_id=922188386]
 modulate = Color(0.70980394, 0.5568628, 1, 1)
 position = Vector2(576, 324)
 scale = Vector2(2.235, 2.235)
 texture = ExtResource("2_8gj4w")
-script = ExtResource("3_wgev2")
 
 [node name="player_paddle" parent="." unique_id=946343639 groups=["paddle"] instance=ExtResource("1_28856")]
 position = Vector2(55, 324)
+
+[node name="ai_paddle" parent="." unique_id=202252786 node_paths=PackedStringArray("ball") groups=["paddle"] instance=ExtResource("5_h1fp7")]
+position = Vector2(1097, 324)
+ball = NodePath("../ball")
 
 [node name="ball" parent="." unique_id=1743685121 instance=ExtResource("2_kfj1x")]
 position = Vector2(576, 324)
@@ -35,6 +39,7 @@ position = Vector2(576, 324)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="game_boundaries/player_score_zone" unique_id=1396163939]
 position = Vector2(1152, 324)
+scale = Vector2(1.0413446, 1)
 shape = SubResource("RectangleShape2D_th3yr")
 
 [node name="ai_score_zone" type="Area2D" parent="game_boundaries" unique_id=698076416]
@@ -57,19 +62,21 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = 556.0
-offset_top = 10.0
-offset_right = 596.0
-offset_bottom = 50.0
+offset_left = 509.0
+offset_right = 643.0
+offset_bottom = 134.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("6_8gj4w")
+dragging_enabled = false
 
 [node name="player_score_label" type="Label" parent="scores" unique_id=786422293]
 layout_mode = 2
+theme_override_font_sizes/font_size = 64
+vertical_alignment = 1
 
 [node name="ai_score_label" type="Label" parent="scores" unique_id=1687385095]
 layout_mode = 2
-
-[node name="ai_paddle" parent="." unique_id=202252786 node_paths=PackedStringArray("ball") instance=ExtResource("5_h1fp7")]
-position = Vector2(1095, 325)
-ball = NodePath("../ball")
+theme_override_font_sizes/font_size = 64
+horizontal_alignment = 2
+vertical_alignment = 1

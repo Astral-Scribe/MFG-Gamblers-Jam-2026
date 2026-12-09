@@ -5,6 +5,7 @@ extends Node2D
 @onready var player_label: Label = $scores/player_score_label
 @onready var ai_label: Label = $scores/ai_score_label
 @onready var ai_paddle: CharacterBody2D = $ai_paddle
+@onready var player_paddle: CharacterBody2D = $player_paddle
 @export_range(1.0, 11.0, 0.1) var difficulty: float = 5.0:
 	set(value):
 		difficulty = value
@@ -23,8 +24,9 @@ class Score:
 		ai = 0
 
 var score := Score.new()
-@export var winning_score: int = 5
+@export var winning_score: int = 4
 @export var serve_delay: float = 1.0
+@export var reset_delay: float = 0.5
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -68,6 +70,12 @@ func check_win() -> bool:
 	return false
 
 func start_round(direction: float) -> void:
+	ball.velocity = Vector2.ZERO
+	player_paddle.velocity = Vector2.ZERO
+	ai_paddle.velocity = Vector2.ZERO
+	await get_tree().create_timer(reset_delay).timeout
 	ball.reset()
+	player_paddle.reset()
+	ai_paddle.reset()
 	await get_tree().create_timer(serve_delay).timeout
 	ball.serve(direction)

@@ -1,12 +1,12 @@
 extends CharacterBody2D
-@export var start_speed_range: Vector2 = Vector2(300.0, 500.0)
-@export var speed_gain_range: Vector2 = Vector2(10.0, 40.0) 
+@export var start_speed_range: Vector2 = Vector2(400.0, 1000.0)
+@export var speed_gain_range: Vector2 = Vector2(20.0, 80.0) 
 @export var max_speed_range: Vector2 = Vector2(600.0, 1000.0)
-@export var min_speed_range: Vector2 = Vector2(200.0, 400.0)
+@export var min_speed_range: Vector2 = Vector2(200.0, 450.0)
 @export var max_bounce_angle: float = 60.0 #degrees
 @export var variance_range: Vector2 = Vector2(0.01, 0.12) #min/max speed mult
-@export var extra_hard_speed_mult: float = 1.25
-@export var extra_hard_variance_mult: float = 1.5
+@export var extra_hard_speed_mult: float = 2
+@export var extra_hard_variance_mult: float = 3
 
 const extra_hard_level: float = 11.0
 
@@ -69,6 +69,6 @@ func bounce_off_paddle(paddle: Node2D) -> void:
 		variance *= extra_hard_variance_mult
 
 	current_speed += gain
-	current_speed *= 1.0 + randf_range(-variance, variance)
+	current_speed *= 1.0 + clampf(randf_range(-variance, variance), -(variance / 2), variance)
 	current_speed = clampf(current_speed, floor_speed, top_speed)
 	velocity = direction * current_speed

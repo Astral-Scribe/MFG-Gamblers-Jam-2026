@@ -2,9 +2,16 @@ extends CharacterBody2D
 @export var player_speed: float = 600.0
 
 var last_direction_key_pressed: String = ""
+var start_postion: Vector2
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass 
+	start_postion = position
+	velocity = Vector2.ZERO
+
+func reset() -> void: 
+	position = start_postion
+	velocity = Vector2.ZERO
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta: float) -> void:
