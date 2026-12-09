@@ -8,7 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://fx06y0qqasxl" path="res://pong/paddles/enemy_paddle.tscn" id="5_h1fp7"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_th3yr"]
-size = Vector2(2, 646)
+size = Vector2(40, 646)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kfj1x"]
 size = Vector2(1154, 2)
@@ -26,10 +26,18 @@ script = ExtResource("3_wgev2")
 [node name="player_paddle" parent="." unique_id=946343639 groups=["paddle"] instance=ExtResource("1_28856")]
 position = Vector2(55, 324)
 
-[node name="ai_paddle" parent="." unique_id=1105712916 node_paths=PackedStringArray("ball") instance=ExtResource("5_h1fp7")]
-position = Vector2(1097, 325)
-difficulty = 1.0
+[node name="ai_paddle" parent="." unique_id=742289868 node_paths=PackedStringArray("ball") groups=["paddle"] instance=ExtResource("1_28856")]
+position = Vector2(1097, 324)
+script = ExtResource("3_th3yr")
 ball = NodePath("../ball")
+min_speed = 150.0
+max_speed = 600.0
+min_accel = 3500.0
+max_accel = 7000.0
+follow_stiffness = 12.0
+max_aim_error = 80.0
+slowest_reaction = 0.4
+extra_hard_speed_mult = 1.6
 
 [node name="ball" parent="." unique_id=1743685121 instance=ExtResource("2_kfj1x")]
 position = Vector2(576, 324)
@@ -57,8 +65,17 @@ position = Vector2(576, 648)
 shape = SubResource("RectangleShape2D_kfj1x")
 
 [node name="scores" type="HSplitContainer" parent="." unique_id=83949694]
-offset_right = 40.0
-offset_bottom = 40.0
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 556.0
+offset_top = 10.0
+offset_right = 596.0
+offset_bottom = 50.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="player_score_label" type="Label" parent="scores" unique_id=786422293]
 layout_mode = 2

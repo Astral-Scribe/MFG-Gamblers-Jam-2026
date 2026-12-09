@@ -4,6 +4,16 @@ extends Node2D
 @onready var ball: CharacterBody2D = $ball
 @onready var player_label: Label = $scores/player_score_label
 @onready var ai_label: Label = $scores/ai_score_label
+@onready var ai_paddle: CharacterBody2D = $ai_paddle
+@export_range(1.0, 11.0, 0.1) var difficulty: float = 5.0:
+	set(value):
+		difficulty = value
+		if is_node_ready():
+			apply_difficulty()
+
+func apply_difficulty() -> void:
+	ball.difficulty = difficulty
+	ai_paddle.difficulty = difficulty
 
 class Score:
 	var player: int = 0
@@ -18,17 +28,22 @@ var score := Score.new()
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	apply_difficulty()
 	player_score_zone.body_entered.connect(player_scores)
 	ai_score_zone.body_entered.connect(ai_scores)
 	update_scores()
 	start_round(-1.0)
 
 
-func player_scores(_body: Node2D) -> void:
+func player_scores(body: Node2D) -> void:
+	if body != ball:
+		return
 	score.player += 1
 	end_point(1.0)
 	
-func ai_scores(_body: Node2D) -> void:
+func ai_scores(body: Node2D) -> void:
+	if body != ball:
+		return
 	score.ai += 1
 	end_point(-1.0)
 
